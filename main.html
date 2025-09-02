@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+                "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loader.css">
+    <style>
+    
+        #ClassDetailsDiv {
+            margin: 10px 0;
+            cursor: pointer;
+        }
+    
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 500;
+        }
+    
+        #dropdownContainer2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 360px;
+            transition: all 0.2s ease;
+        }
+
+    
+        #popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            z-index: 600; /* Higher than overlay */
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+    
+        #tocancleOptions {
+            background: linear-gradient(135deg, #ff4444, #ff8888); /* Red gradient for cancel */
+            
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 14px 32px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.6);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            margin-left: 12px;
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+        }
+    
+        #tocancleOptions:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 68, 68, 0.8);
+        }
+    
+
+    </style>
+
+    <style>
+        #logoutButton {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(to right, #ff6ec4, #7873f5, #4adeff);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container" id="mainDiv" style="display: none;">
+        <h1>Today's Classes</h1>
+    </div>
+    <div id="overlay"></div>
+    <div id="popup" style="display: none;">
+        <div class="loading-content" id="loadingContent">
+            <h1 id="popupHeading">Select the topics you completed Today</h1>
+            <div class="custom-select" id="BranchSelect" style="display: none;">
+                <div class="select-selected">
+                    <input type="text" class="select-input" placeholder="Select a Branch" autocomplete="off" id="branch" >
+                </div>
+                <div class="select-items"></div>
+            </div>
+            <button id="extraclassbutton" style="display: none;"> Confirm </button>
+            <div class="custom-select" id="LessonSelect">
+                <div class="select-selected">
+                    <input type="text" class="select-input" placeholder="Select a Lesson" autocomplete="off" >
+                </div>
+                <div class="select-items"></div>
+            </div>
+            <div class="custom-select" id="TopicSelect">
+                <div class="select-selected">
+                    <input type="text" class="select-input" placeholder="Select Topics" autocomplete="off">
+                </div>
+                <div class="select-items"></div>
+            </div>
+            <button id="confirmBranchButton">Confirm Selection</button>
+        </div>
+        <div id="dropdownContainer2">
+            <button id="generateSyllabus">Class Completed</button>
+        </div>
+        <button id="tocancleOptions"> Cancle </button>
+    </div>
+    <div class="spinner" id="loadingPopup" style="display: block;">
+        <div class="spinner1"></div>
+    </div>
+    <button id="extraClass" style="display: none;" id="extraClass"> Extra classes </button>
+    <button id="logoutButton"><img src="logout.png" alt="Description" width="30" height="30"> </button>
+    <script type="module" src="main.js">
+        
+    </script>
+</body>
+</html>

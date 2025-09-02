@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>www.edubuddy.com</title>
+    
+    <!-- Import Firebase -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+                "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="loader.css"/>
+</head>
+
+<body>
+    <div class="container" id="mainDiv" style="display: none;">
+        <h1>Class Details</h1>
+        <div class="custom-select" id="branchSelect">
+            <div class="select-selected">
+                <input type="text" class="select-input" placeholder="Select a Branch">
+            </div>
+            <div class="select-items"></div>
+        </div>
+        <div class="custom-select" id="subjectSelect">
+            <div class="select-selected">
+                <input type="text" class="select-input" placeholder="Select a Subject">
+            </div>
+            <div class="select-items"></div>
+        </div>
+        <button id="confirmBranchButton" style="display: none;">Confirm Branch</button>
+    </div>
+
+    <div id="dropdownContainer2" style="display: none;">
+        <button id="generateSyllabus"> Get Ready </button>
+        <button id="tocancleOptions"> Cancle </button>
+    </div>
+
+    <div class="spinner" id="loadingPopup" style="display: block;">
+        <div class="spinner1"></div>
+    </div>
+    <script>
+        let cookieuserName = "username";
+        let cookicollegeName = "collegename"
+        const teacherName = document.cookie.split('; ').find(row => row.startsWith(cookieuserName + '='))?.split('=')[1] || null;
+        const collegeName = document.cookie.split('; ').find(row => row.startsWith(cookicollegeName + '='))?.split('=')[1] || null;
+        let allSubjects = [];
+        let BranchSubjectPair = {};
+        let selectedBranches = new Set();
+        let selectedSubjects = new Set();
+        let allBranches = [];
+
+    </script>
+
+    <script type="module" src="SubjectSelection.js">
+        
+    </script>
+    <script type="module" src="div.js"></script>
+</body>
+</html>
